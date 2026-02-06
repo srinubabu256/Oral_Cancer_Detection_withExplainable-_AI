@@ -191,8 +191,9 @@ def main():
     # Test sequence
     tests = [
         ("Root Endpoint", tester.test_root_endpoint),
-        ("Predict Endpoint", tester.test_predict_endpoint),
+        ("Enhanced Predict Endpoint", tester.test_predict_endpoint),
         ("Predict Without File", tester.test_predict_without_file),
+        ("Download Model Endpoint", tester.test_download_model_endpoint),
     ]
     
     for test_name, test_func in tests:
