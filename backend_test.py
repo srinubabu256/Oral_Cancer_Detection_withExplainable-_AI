@@ -78,7 +78,7 @@ class OralCancerAPITester:
         return success
 
     def test_predict_endpoint(self):
-        """Test the predict endpoint with image upload"""
+        """Test the predict endpoint with image upload - Enhanced Analysis"""
         # Create test image
         test_image = self.create_test_image()
         
@@ -87,7 +87,7 @@ class OralCancerAPITester:
         }
         
         success, response = self.run_test(
-            "Predict Endpoint",
+            "Enhanced Predict Endpoint",
             "POST",
             "api/predict",
             200,
@@ -95,8 +95,8 @@ class OralCancerAPITester:
         )
         
         if success and isinstance(response, dict):
-            # Validate response structure
-            required_fields = ['prediction', 'confidence', 'explanation', 'heatmap_image', 'original_image']
+            # Validate enhanced response structure
+            required_fields = ['prediction', 'confidence', 'severity', 'location', 'explanation', 'recommendation', 'heatmap_image', 'original_image', 'details']
             missing_fields = [field for field in required_fields if field not in response]
             
             if missing_fields:
@@ -113,6 +113,23 @@ class OralCancerAPITester:
                 print(f"❌ Invalid confidence value: {response['confidence']}")
                 return False
                 
+            # Validate enhanced fields
+            if not response['severity']:
+                print(f"❌ Missing severity information")
+                return False
+                
+            if not response['location']:
+                print(f"❌ Missing location information")
+                return False
+                
+            if not response['recommendation']:
+                print(f"❌ Missing recommendation information")
+                return False
+                
+            if not isinstance(response['details'], dict):
+                print(f"❌ Details should be a dictionary")
+                return False
+                
             # Validate base64 images
             if not response['heatmap_image'].startswith('data:image/'):
                 print(f"❌ Invalid heatmap image format")
@@ -124,6 +141,10 @@ class OralCancerAPITester:
                 
             print(f"✅ Prediction: {response['prediction']}")
             print(f"✅ Confidence: {response['confidence']}")
+            print(f"✅ Severity: {response['severity']}")
+            print(f"✅ Location: {response['location']}")
+            print(f"✅ Recommendation: {response['recommendation'][:50]}...")
+            print(f"✅ Details keys: {list(response['details'].keys())}")
             print(f"✅ Explanation length: {len(response['explanation'])} chars")
             print(f"✅ Heatmap image: Base64 format validated")
             print(f"✅ Original image: Base64 format validated")
