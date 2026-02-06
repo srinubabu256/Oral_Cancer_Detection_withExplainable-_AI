@@ -2,8 +2,9 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Code, FileText, Download } from "lucide-react";
+import { ArrowLeft, Code, FileText, Download, Box } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { toast } from "sonner";
 
 const MODEL_CODE = `import tensorflow as tf
 from tensorflow.keras import layers, models
@@ -47,15 +48,31 @@ def build_cnn_model(input_shape=(224, 224, 3)):
     model.add(layers.Dense(1, activation='sigmoid'))
 
     return model
-
-if __name__ == "__main__":
-    model = build_cnn_model()
-    model.summary()
-    model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
 `;
 
 export default function ModelArchitecture() {
   const navigate = useNavigate();
+
+  const handleDownloadModel = async () => {
+    try {
+        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/download-model`);
+        if (response.ok) {
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cnn_model_architecture.py';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            toast.success("Model file downloaded successfully!");
+        } else {
+            toast.error("Failed to download model.");
+        }
+    } catch (e) {
+        toast.error("Error downloading model.");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 p-6 md:p-12">
@@ -66,18 +83,27 @@ export default function ModelArchitecture() {
             </Button>
             <div className="flex gap-2">
                 <Button variant="outline" onClick={() => window.print()}>
-                    <FileText className="h-4 w-4 mr-2" /> Print/PDF
+                    <FileText className="h-4 w-4 mr-2" /> Print Page
+                </Button>
+                <Button className="bg-blue-600 hover:bg-blue-700" onClick={handleDownloadModel}>
+                    <Download className="h-4 w-4 mr-2" /> Download Model Code (.py)
                 </Button>
             </div>
         </div>
 
         <Card className="shadow-lg overflow-hidden">
             <CardHeader className="bg-slate-900 text-white">
-                <div className="flex items-center gap-3">
-                    <Code className="h-6 w-6 text-blue-400" />
-                    <div>
-                        <CardTitle className="text-xl">CNN Model Architecture</CardTitle>
-                        <p className="text-slate-400 text-sm font-normal">Step 6: Model Design Specification</p>
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        <Code className="h-6 w-6 text-blue-400" />
+                        <div>
+                            <CardTitle className="text-xl">CNN Model Architecture</CardTitle>
+                            <p className="text-slate-400 text-sm font-normal">Step 6: Model Design Specification</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs bg-slate-800 px-3 py-1 rounded-full">
+                        <Box className="h-3 w-3 text-green-400" /> 
+                        <span className="text-slate-300">Ready for Training</span>
                     </div>
                 </div>
             </CardHeader>
