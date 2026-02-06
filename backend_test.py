@@ -162,6 +162,26 @@ class OralCancerAPITester:
         # For this test, success means we got the expected error
         return not success or response  # Either failed as expected or got error response
 
+    def test_download_model_endpoint(self):
+        """Test the download model endpoint"""
+        success, response = self.run_test(
+            "Download Model Endpoint",
+            "GET",
+            "api/download-model",
+            200
+        )
+        
+        if success:
+            # Check if response is a file (should be text/x-python)
+            print(f"✅ Model download endpoint working")
+            print(f"✅ Response type: {type(response)}")
+            if isinstance(response, str) and "def build_cnn_model" in response:
+                print(f"✅ Model file contains expected CNN function")
+            else:
+                print(f"⚠️  Response might be binary file (expected for download)")
+        
+        return success
+
 def main():
     print("🧪 Starting Oral Cancer Detection API Tests")
     print("=" * 50)
