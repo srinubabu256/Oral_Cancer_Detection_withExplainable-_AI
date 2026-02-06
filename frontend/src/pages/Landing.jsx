@@ -59,7 +59,7 @@ export default function Landing() {
                 variant="outline" 
                 size="lg" 
                 className="px-8 py-6 text-lg rounded-full border-slate-300"
-                onClick={() => window.open('/cnn_model.py', '_blank')}
+                onClick={() => navigate('/model-architecture')}
               >
                 View Model Architecture
               </Button>

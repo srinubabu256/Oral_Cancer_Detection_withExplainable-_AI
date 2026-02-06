@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
+import ModelArchitecture from "./pages/ModelArchitecture";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/model-architecture" element={<ModelArchitecture />} />
         </Routes>
       </BrowserRouter>
       <Toaster />
