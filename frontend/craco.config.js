@@ -49,15 +49,15 @@ const webpackConfig = {
     configure: (webpackConfig) => {
 
       // Add ignored patterns to reduce watched directories
-        webpackConfig.watchOptions = {
-          ...webpackConfig.watchOptions,
-          ignored: [
-            '**/node_modules/**',
-            '**/.git/**',
-            '**/build/**',
-            '**/dist/**',
-            '**/coverage/**',
-            '**/public/**',
+      webpackConfig.watchOptions = {
+        ...webpackConfig.watchOptions,
+        ignored: [
+          '**/node_modules/**',
+          '**/.git/**',
+          '**/build/**',
+          '**/dist/**',
+          '**/coverage/**',
+          '**/public/**',
         ],
       };
 
@@ -99,6 +99,16 @@ webpackConfig.devServer = (devServerConfig) => {
       return middlewares;
     };
   }
+
+  // FORCE: Fix WebSocket connection for cloud/preview environments
+  // This tells the client to use the current window location (protocol/host/port)
+  devServerConfig.client = {
+    ...(devServerConfig.client || {}),
+    webSocketURL: 'auto://0.0.0.0:0/ws',
+  };
+
+  // Allow all hosts to avoid "Invalid Host header" errors
+  devServerConfig.allowedHosts = 'all';
 
   return devServerConfig;
 };

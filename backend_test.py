@@ -10,7 +10,7 @@ from PIL import Image
 class OralCancerAPITester:
     def __init__(self):
         # Use the public endpoint from frontend .env
-        self.base_url = "https://oralcancerxai.preview.emergentagent.com"
+        self.base_url = "http://localhost:8000"
         self.tests_run = 0
         self.tests_passed = 0
 
@@ -96,7 +96,7 @@ class OralCancerAPITester:
         
         if success and isinstance(response, dict):
             # Validate enhanced response structure
-            required_fields = ['prediction', 'confidence', 'severity', 'location', 'explanation', 'recommendation', 'heatmap_image', 'original_image', 'details']
+            required_fields = ['prediction', 'confidence', 'severity', 'location', 'explanation', 'recommendation', 'heatmap_image', 'original_image', 'details', 'damage_score']
             missing_fields = [field for field in required_fields if field not in response]
             
             if missing_fields:
